@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDL Coding Academy — Your Quest Begins Here</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0d0d1a;
+      --bg-card: #1a1a2e;
+      --gold: #f0c040;
+      --gold-dim: #f0c04040;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --text: #e2e2e2;
+      --text-muted: #9a9ab0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cinzel', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(13, 13, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: color 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), var(--purple), var(--gold-dim), transparent);
+      margin: 0 auto;
+      max-width: 800px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+      box-shadow: 0 0 30px rgba(240, 192, 64, 0.4), 0 0 60px rgba(240, 192, 64, 0.15);
+    }
+
+    .btn-purple {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-purple:hover {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), 0 0 60px rgba(139, 92, 246, 0.15);
+    }
+
+    .btn-sm {
+      padding: 10px 24px;
+      font-size: 0.85rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 2rem 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(139, 92, 246, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 30% 60%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 70% 60%, rgba(240, 192, 64, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-badge::before,
+    .hero-badge::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--purple);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 60px rgba(240, 192, 64, 0.25);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--purple);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .hero-tagline {
+      max-width: 600px;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 80px 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── THE STORY ── */
+    .story-content {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .story-content p {
+      font-size: 1.15rem;
+      line-height: 2;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .story-content strong {
+      color: var(--gold);
+    }
+
+    .story-highlight {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--purple);
+      font-style: italic;
+      margin: 2rem 0;
+    }
+
+    /* ── SKILL TREE ── */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--purple));
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 40px rgba(240, 192, 64, 0.1), 0 0 20px rgba(139, 92, 246, 0.08);
+    }
+
+    .skill-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tier {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.25rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .skill-list {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .skill-list li {
+      padding: 0.35rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .skill-list li::before {
+      content: '▸ ';
+      color: var(--purple);
+    }
+
+    .skill-xp {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      letter-spacing: 2px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Cinzel', serif;
+      font-size: 5rem;
+      color: var(--purple);
+      opacity: 0.2;
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .testimonial-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 40px rgba(240, 192, 64, 0.08);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--purple);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple);
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 20px;
+      white-space: nowrap;
+    }
+
+    .pricing-rank {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .pricing-price {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .pricing-period {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .pricing-features li {
+      padding: 0.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .pricing-features li::before {
+      content: '✦ ';
+      color: var(--gold);
+    }
+
+    /* ── FAQ ── */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      text-align: left;
+      padding: 1.25rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color 0.3s;
+    }
+
+    .faq-question:hover {
+      color: var(--gold);
+    }
+
+    .faq-arrow {
+      font-size: 1.2rem;
+      color: var(--purple);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 0 1.25rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: rgba(13, 13, 26, 0.95);
+      border-top: 1px solid var(--gold-dim);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(13, 13, 26, 0.97);
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        gap: 1.25rem;
+        border-bottom: 1px solid var(--gold-dim);
+        transform: translateY(-120%);
+        transition: transform 0.3s;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      section {
+        padding: 60px 1.25rem;
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">HDL ACADEMY</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">HDL Coding Academy</div>
+    <h1>Level Up Your Life<br>Through Code</h1>
+    <p class="hero-subtitle">Your Quest Begins Here</p>
+    <p class="hero-tagline">Built for Uber &amp; rideshare drivers ready to unlock a new career. Drive during the day. Code at night. Build your future — one line at a time.</p>
+    <a href="#curriculum" class="btn">Begin Your Quest</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- THE STORY -->
+  <section id="story">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>The Story</h2>
+        <p>Why we built this for drivers like you</p>
+      </div>
+      <div class="story-content fade-in">
+        <p>Every day you navigate cities, solve problems on the fly, and hustle harder than anyone. You already have the grit — now it's time to channel it into <strong>the most in-demand skill on the planet</strong>.</p>
+        <p class="story-highlight">Drive during the day. Code at night. Build your future.</p>
+        <p>HDL Coding Academy was built specifically for rideshare drivers who want more. No computer science degree required. No jargon-heavy lectures. Just a <strong>clear path</strong> from zero to building real websites — designed around a driver's schedule. Learn at your own pace between rides, after shifts, or on your days off.</p>
+        <p>This isn't just a course. <strong>It's a guild.</strong> A community of drivers-turned-developers leveling up together.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CURRICULUM / SKILL TREE -->
+  <section id="curriculum">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>The Skill Tree</h2>
+        <p>Four quest tiers from apprentice to guild master</p>
+      </div>
+      <div class="skill-grid">
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">⚔️</div>
+          <div class="skill-tier">Tier 1</div>
+          <h3>The Apprentice</h3>
+          <ul class="skill-list">
+            <li>How the web works</li>
+            <li>HTML tags &amp; structure</li>
+            <li>Building your first page</li>
+            <li>Text, images &amp; links</li>
+          </ul>
+          <div class="skill-xp">+500 XP</div>
+          <a href="#pricing" class="btn btn-sm">Start Quest</a>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🛡️</div>
+          <div class="skill-tier">Tier 2</div>
+          <h3>The Journeyman</h3>
+          <ul class="skill-list">
+            <li>CSS fundamentals</li>
+            <li>Colors, fonts &amp; layout</li>
+            <li>Flexbox &amp; Grid</li>
+            <li>Responsive design</li>
+          </ul>
+          <div class="skill-xp">+1000 XP</div>
+          <a href="#pricing" class="btn btn-sm">Start Quest</a>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🔮</div>
+          <div class="skill-tier">Tier 3</div>
+          <h3>The Craftsman</h3>
+          <ul class="skill-list">
+            <li>JavaScript basics</li>
+            <li>DOM manipulation</li>
+            <li>Events &amp; interactivity</li>
+            <li>APIs &amp; dynamic data</li>
+          </ul>
+          <div class="skill-xp">+1500 XP</div>
+          <a href="#pricing" class="btn btn-sm">Start Quest</a>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">👑</div>
+          <div class="skill-tier">Tier 4</div>
+          <h3>The Guild Master</h3>
+          <ul class="skill-list">
+            <li>Full web projects</li>
+            <li>Git &amp; version control</li>
+            <li>Deploying your site</li>
+            <li>Building a portfolio</li>
+          </ul>
+          <div class="skill-xp">+2000 XP</div>
+          <a href="#pricing" class="btn btn-sm">Start Quest</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Tales From the Guild</h2>
+        <p>Drivers who leveled up their lives</p>
+      </div>
+      <div class="testimonial-grid">
+
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">I used to think coding was for people with degrees. HDL proved me wrong. I built my first website between airport runs and now I freelance on the side. My earnings have literally doubled.</p>
+          <div class="testimonial-author">DriveMaster_Dave</div>
+          <div class="testimonial-role">Uber driver · Dallas, TX · Tier 4 completed</div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">The night shifts used to drain me. Now I code after every shift and it actually energizes me. The community here gets it — we're all grinding toward something bigger. Best decision I've made.</p>
+          <div class="testimonial-author">NightShift_Nadia</div>
+          <div class="testimonial-role">Lyft driver · Chicago, IL · Tier 3 in progress</div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">I told my family I was learning to code and they laughed. Three months later I showed them a working website I built for a local restaurant. Nobody's laughing now. Gracias, HDL.</p>
+          <div class="testimonial-author">XP_Farmer_Carlos</div>
+          <div class="testimonial-role">Uber driver · Miami, FL · Tier 4 completed</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Guild Membership</h2>
+        <p>Choose your rank and begin the journey</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="pricing-card fade-in">
+          <div class="pricing-rank">Rank I</div>
+          <h3>Free Traveler</h3>
+          <div class="pricing-price">Free</div>
+          <div class="pricing-period">forever</div>
+          <ul class="pricing-features">
+            <li>Tier 1 curriculum (HTML basics)</li>
+            <li>Community Discord access</li>
+            <li>Self-paced learning</li>
+            <li>Weekly newsletter</li>
+          </ul>
+          <a href="#" class="btn btn-sm">Join Free</a>
+        </div>
+
+        <div class="pricing-card featured fade-in">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-rank">Rank II</div>
+          <h3>Guild Member</h3>
+          <div class="pricing-price">$29</div>
+          <div class="pricing-period">per month</div>
+          <ul class="pricing-features">
+            <li>Full curriculum (all 4 tiers)</li>
+            <li>Weekly live coding sessions</li>
+            <li>Private mentor Discord</li>
+            <li>Project code reviews</li>
+            <li>Completion certificate</li>
+          </ul>
+          <a href="#" class="btn btn-purple btn-sm">Join the Guild</a>
+        </div>
+
+        <div class="pricing-card fade-in">
+          <div class="pricing-rank">Rank III</div>
+          <h3>Elite Champion</h3>
+          <div class="pricing-price">$79</div>
+          <div class="pricing-period">per month</div>
+          <ul class="pricing-features">
+            <li>Everything in Guild Member</li>
+            <li>1-on-1 coaching sessions</li>
+            <li>Portfolio review &amp; feedback</li>
+            <li>Job placement assistance</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#" class="btn btn-sm">Go Elite</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know before your quest</p>
+      </div>
+      <div class="faq-list fade-in">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do I need my own computer?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes, you'll need a laptop or desktop computer. It doesn't need to be fancy — any computer from the last 5-6 years will work great. A Chromebook works too. You can even start some lessons on a tablet, but a real keyboard makes coding much easier.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How many hours per week should I commit?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We recommend 5–10 hours per week for steady progress. That's about 1–2 hours a day, perfect for fitting in after your driving shifts. The curriculum is fully self-paced, so you can go faster or slower depending on your schedule.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What if I miss a live session?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">No worries at all! Every live session is recorded and posted to the member portal within 24 hours. You can watch at your own pace and ask questions in the Discord anytime. We know driver schedules are unpredictable.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do I need any prior coding experience?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely not. Tier 1 starts from the very beginning — we'll explain what HTML even stands for. The curriculum is designed for complete beginners. If you can use a smartphone and follow GPS directions, you can learn to code.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Can I cancel my membership anytime?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes, you can cancel at any time with no penalties or hidden fees. Your access continues until the end of your current billing period. We also offer a 7-day money-back guarantee if you're not satisfied.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">HDL CODING ACADEMY</div>
+    <p class="footer-tagline">Drive. Code. Conquer.</p>
+    <div class="social-links">
+      <a href="#">Discord</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+      <a href="#">Instagram</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 HDL Coding Academy. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    // Close nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        // Open clicked if it was closed
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
